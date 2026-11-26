@@ -215,6 +215,9 @@ return [
     'partitioned' => env('SESSION_PARTITIONED_COOKIE', false),
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/irsyad
     /*
     |--------------------------------------------------------------------------
     | Session Serialization
@@ -231,6 +234,9 @@ return [
 
     'serialization' => 'json',
 
+<<<<<<< HEAD
 =======
 >>>>>>> origin/andhika
+=======
+>>>>>>> origin/irsyad
 ];

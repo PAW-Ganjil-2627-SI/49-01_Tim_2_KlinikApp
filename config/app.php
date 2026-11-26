@@ -115,10 +115,14 @@ return [
     | allow maintenance mode to be controlled across multiple machines.
     |
 <<<<<<< HEAD
+<<<<<<< HEAD
     | Supported drivers: "file", "cache", "array"
 =======
     | Supported drivers: "file", "cache"
 >>>>>>> origin/andhika
+=======
+    | Supported drivers: "file", "cache", "array"
+>>>>>>> origin/irsyad
     |
     */
 

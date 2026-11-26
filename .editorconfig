@@ -15,8 +15,12 @@ trim_trailing_whitespace = false
 indent_size = 2
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 [{compose,docker-compose}.{yml,yaml}]
 =======
 [compose.yaml]
 >>>>>>> origin/andhika
+=======
+[{compose,docker-compose}.{yml,yaml}]
+>>>>>>> origin/irsyad
 indent_size = 4

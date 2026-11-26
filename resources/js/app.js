@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 
 import Alpine from 'alpinejs';
@@ -9,3 +10,6 @@ Alpine.start();
 =======
 import './bootstrap';
 >>>>>>> origin/andhika
+=======
+//
+>>>>>>> origin/irsyad

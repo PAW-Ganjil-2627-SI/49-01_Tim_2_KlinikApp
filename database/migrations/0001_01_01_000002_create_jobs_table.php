@@ -16,10 +16,14 @@ return new class extends Migration
             $table->string('queue')->index();
             $table->longText('payload');
 <<<<<<< HEAD
+<<<<<<< HEAD
             $table->unsignedSmallInteger('attempts');
 =======
             $table->unsignedTinyInteger('attempts');
 >>>>>>> origin/andhika
+=======
+            $table->unsignedSmallInteger('attempts');
+>>>>>>> origin/irsyad
             $table->unsignedInteger('reserved_at')->nullable();
             $table->unsignedInteger('available_at');
             $table->unsignedInteger('created_at');
@@ -42,6 +46,9 @@ return new class extends Migration
             $table->id();
             $table->string('uuid')->unique();
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> origin/irsyad
             $table->string('connection');
             $table->string('queue');
             $table->longText('payload');
@@ -49,6 +56,7 @@ return new class extends Migration
             $table->timestamp('failed_at')->useCurrent();
 
             $table->index(['connection', 'queue', 'failed_at']);
+<<<<<<< HEAD
 =======
             $table->text('connection');
             $table->text('queue');
@@ -56,6 +64,8 @@ return new class extends Migration
             $table->longText('exception');
             $table->timestamp('failed_at')->useCurrent();
 >>>>>>> origin/andhika
+=======
+>>>>>>> origin/irsyad
         });
     }
 

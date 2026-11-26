@@ -1,10 +1,13 @@
 <?php
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 test('that true is true', function () {
     expect(true)->toBeTrue();
 });
 =======
+=======
+>>>>>>> origin/irsyad
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
@@ -19,4 +22,7 @@ class ExampleTest extends TestCase
         $this->assertTrue(true);
     }
 }
+<<<<<<< HEAD
 >>>>>>> origin/andhika
+=======
+>>>>>>> origin/irsyad
