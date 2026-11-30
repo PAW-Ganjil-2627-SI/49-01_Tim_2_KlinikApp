@@ -1,12 +1,12 @@
 <?php
-$ = "localhost";
-$ = "root";       
-$ = "";           
-$db   = "db_rumahsakitwad";  
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "db_klinik";
 
-$koneksi = mysqli_($host, $user, $pass, $db);
+$koneksi = mysqli_connect($host, $user, $pass, $db);
 
 if (!$koneksi) {
-    ("Gagal terhubung ke database: " . mysqli_connect_error());
+    die("Gagal terhubung ke database: " . mysqli_connect_error());
 }
 ?>

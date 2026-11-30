@@ -88,3 +88,6 @@ Route::middleware(['cek.poliklinik'])->group(function () {
         ]);
         return redirect('/ruangan-alat')->with('success', 'Data alat medis berhasil disimpan!');
     });
+});
+
+require __DIR__.'/auth.php';
