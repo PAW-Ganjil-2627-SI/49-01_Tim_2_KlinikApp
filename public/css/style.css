@@ -1,5 +1,4 @@
 body {
-<<<<<<< HEAD
     font-family: Arial, sans-serif;
     margin: 30px;
     background-color: #eaf7fb;
@@ -249,10 +248,8 @@ td:last-child .edit:hover {
 
 td:last-child .hapus:hover {
     background-color: #ee9999;
-=======
     background-image: url('hospitalbg.jpg');
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
->>>>>>> origin/irsyad
 }

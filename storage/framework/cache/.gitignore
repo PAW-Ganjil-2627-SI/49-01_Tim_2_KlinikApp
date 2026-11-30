@@ -1,11 +1,4 @@
 *
 !data/
-<<<<<<< HEAD
-<<<<<<< HEAD
 !locks/
-=======
->>>>>>> origin/andhika
-=======
-!locks/
->>>>>>> origin/irsyad
 !.gitignore

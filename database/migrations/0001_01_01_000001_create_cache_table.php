@@ -14,29 +14,13 @@ return new class extends Migration
         Schema::create('cache', function (Blueprint $table) {
             $table->string('key')->primary();
             $table->mediumText('value');
-<<<<<<< HEAD
-<<<<<<< HEAD
             $table->bigInteger('expiration')->index();
-=======
-            $table->integer('expiration')->index();
->>>>>>> origin/andhika
-=======
-            $table->bigInteger('expiration')->index();
->>>>>>> origin/irsyad
         });
 
         Schema::create('cache_locks', function (Blueprint $table) {
             $table->string('key')->primary();
             $table->string('owner');
-<<<<<<< HEAD
-<<<<<<< HEAD
             $table->bigInteger('expiration')->index();
-=======
-            $table->integer('expiration')->index();
->>>>>>> origin/andhika
-=======
-            $table->bigInteger('expiration')->index();
->>>>>>> origin/irsyad
         });
     }
 

@@ -2,14 +2,7 @@ compiled.php
 config.php
 down
 events.scanned.php
-<<<<<<< HEAD
-<<<<<<< HEAD
 lsp-*.php
-=======
->>>>>>> origin/andhika
-=======
-lsp-*.php
->>>>>>> origin/irsyad
 maintenance.php
 routes.php
 routes.scanned.php

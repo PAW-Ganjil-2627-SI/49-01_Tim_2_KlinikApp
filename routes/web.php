@@ -1,11 +1,18 @@
 <?php
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\PasienController; 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PasienController;
+use App\Http\Controllers\PoliklinikController;
+use App\Http\Controllers\FarmasiController;
 
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
 Route::get('/', function () {
     return view('welcome');
 });
@@ -14,59 +21,53 @@ Route::get('/dashboard', function () {
     return redirect()->route('pasien.index');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes (Semua Modul)
+|--------------------------------------------------------------------------
+*/
 Route::middleware('auth')->group(function () {
+    // --- Profile (Breeze) ---
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    // --- Modul Pasien (HEAD) ---
     Route::get('/pasien', [PasienController::class, 'index'])->name('pasien.index');
     Route::post('/pasien', [PasienController::class, 'store'])->name('pasien.store');
     Route::delete('/pasien/{id}', [PasienController::class, 'destroy'])->name('pasien.destroy');
+
+    // --- Modul Poliklinik (origin/andhika) ---
+    Route::get('/poliklinik', [PoliklinikController::class, 'index'])->name('poliklinik.index');
+    Route::post('/poliklinik/store', [PoliklinikController::class, 'store'])->name('poliklinik.store');
+    Route::get('/poliklinik/edit/{id}', [PoliklinikController::class, 'edit'])->name('poliklinik.edit');
+    Route::put('/poliklinik/update/{id}', [PoliklinikController::class, 'update'])->name('poliklinik.update');
+    Route::delete('/poliklinik/delete/{id}', [PoliklinikController::class, 'destroy'])->name('poliklinik.destroy');
+
+    // --- Modul Farmasi & Obat ---
+    Route::get('/data-obat', [FarmasiController::class, 'indexObat'])->name('obat.index');
+    Route::post('/tambah-obat', [FarmasiController::class, 'storeObat'])->name('obat.store');
+    Route::get('/edit-obat/{id}', [FarmasiController::class, 'editObat'])->name('obat.edit');
+    Route::post('/update-obat/{id}', [FarmasiController::class, 'updateObat'])->name('obat.update');
+    Route::get('/hapus-obat/{id}', [FarmasiController::class, 'destroyObat'])->name('obat.destroy');
+
+    Route::get('/kategori-obat', [FarmasiController::class, 'indexKategori'])->name('kategori.index');
+    Route::post('/tambah-kategori', [FarmasiController::class, 'storeKategori'])->name('kategori.store');
+    Route::get('/edit-kategori/{id}', [FarmasiController::class, 'editKategori'])->name('kategori.edit');
+    Route::post('/update-kategori/{id}', [FarmasiController::class, 'updateKategori'])->name('kategori.update');
+    Route::get('/hapus-kategori/{id}', [FarmasiController::class, 'destroyKategori'])->name('kategori.destroy');
 });
 
-require __DIR__.'/auth.php';
-=======
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PoliklinikController;
-use App\Http\Controllers\AuthController;
-
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'login'])->name('login');
-    Route::get('/register', [AuthController::class, 'register'])->name('register');
-
-    Route::post('/login', [AuthController::class, 'authenticate']);
-    Route::post('/register', [AuthController::class, 'store']);
-});
-
-Route::middleware('auth')->group(function () {
-
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
-
-    Route::get('/', [PoliklinikController::class, 'index']);
-    Route::get('/poliklinik', [PoliklinikController::class, 'index']);
-
-    Route::post('/poliklinik/store', [PoliklinikController::class, 'store']);
-
-    Route::get('/poliklinik/edit/{id}', [PoliklinikController::class, 'edit']);
-
-    Route::put('/poliklinik/update/{id}', [PoliklinikController::class, 'update']);
-
-    Route::delete('/poliklinik/delete/{id}', [PoliklinikController::class, 'destroy']);
-
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-});
->>>>>>> origin/andhika
-=======
-use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-
+/*
+|--------------------------------------------------------------------------
+| Modul Ruangan & Alat Medis (origin/irsyad)
+|--------------------------------------------------------------------------
+*/
 Route::middleware(['cek.poliklinik'])->group(function () {
-    Route::get('/', function () {
+    // URL diubah dari '/' ke '/ruangan-alat' agar tidak bentrok dengan halaman utama
+    Route::get('/ruangan-alat', function () {
         return view('index');
-    });
+    })->name('ruangan-alat.index');
 
     Route::post('/simpan-ruangan', function (Request $request) {
         DB::table('ruangan')->insert([
@@ -75,7 +76,7 @@ Route::middleware(['cek.poliklinik'])->group(function () {
             'Jenis_Poli' => $request->Jenis_Poli,
             'Lokasi_Gedung' => $request->Lokasi_Gedung,
         ]);
-        return redirect('/')->with('success', 'Data ruangan berhasil disimpan!');
+        return redirect('/ruangan-alat')->with('success', 'Data ruangan berhasil disimpan!');
     });
 
     Route::post('/simpan-alat', function (Request $request) {
@@ -85,25 +86,5 @@ Route::middleware(['cek.poliklinik'])->group(function () {
             'jumlah' => $request->jumlah,
             'kondisi' => $request->kondisi,
         ]);
-        return redirect('/')->with('success', 'Data alat medis berhasil disimpan!');
+        return redirect('/ruangan-alat')->with('success', 'Data alat medis berhasil disimpan!');
     });
-
-    Route::get('/read', function () {
-        $ruangan = DB::table('ruangan')->get();
-        $alat_medis = DB::table('alat_medis')->get();
-        return view('read', compact('ruangan', 'alat_medis'));
-    });
-
-    //delete ruangan
-    Route::delete('/hapus-ruangan/{nomor}', function ($nomor) {
-        DB::table('ruangan')->where('Nomor', $nomor)->delete();
-        return redirect('/read')->with('success', 'Data ruangan berhasil dihapus!');
-    });
-
-    //delete alatmedis
-    Route::delete('/hapus-alat/{nomor}', function ($nomor) {
-        DB::table('alat_medis')->where('nomor', $nomor)->delete();
-        return redirect('/read')->with('success', 'Data alat medis berhasil dihapus!');
-    });
-});
->>>>>>> origin/irsyad
