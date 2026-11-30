@@ -1,22 +1,19 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Manajemen Data Pasien') }}
-        </h2>
-    </x-slot>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pasien.css') }}">
 
-    <div class="py-12">
-        <div class="container" style="max-width: 1000px; margin: 0 auto;">
+    <div class="pasien-wrapper">
+        <div class="container">
             
             <div class="page-header">
                 <div>
                     <h1>Data Pasien</h1>
                     <p>Kelola data rekam medis pasien</p>
                 </div>
-                <a href="{{ route('pasien.index') }}#form-pasien" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Tambah Pasien</a>
+                <a href="{{ route('pasien.index') }}#form-pasien" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> Tambah Pasien
+                </a>
             </div>
 
             @if(session('sukses'))
@@ -49,17 +46,23 @@
                                     </td>
                                     <td><i class="fa-solid fa-location-dot text-muted"></i> {{ $pasien->domisili }}</td>
                                     <td><i class="fa-solid fa-phone text-muted"></i> {{ $pasien->kontak }}</td>
-                                    <td style="text-align: center; display:flex; justify-content:center; gap:5px;">
-                                        <a href="{{ route('pasien.index', ['edit' => $pasien->id_pasien]) }}#form-pasien" class="btn-icon btn-edit" title="Edit"><i class="fa-solid fa-pen"></i></a>
-                                        <form action="{{ route('pasien.destroy', $pasien->id_pasien) }}" method="POST" onsubmit="return confirm('Yakin hapus pasien {{ $pasien->nama }}?');">
+                                    <td style="text-align: center;">
+                                        <a href="{{ route('pasien.index', ['edit' => $pasien->id_pasien]) }}#form-pasien" class="btn-icon btn-edit" title="Edit">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+                                        <form action="{{ route('pasien.destroy', $pasien->id_pasien) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus pasien {{ $pasien->nama }}?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn-icon btn-delete" title="Hapus" style="border:none; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+                                            <button type="submit" class="btn-icon btn-delete" title="Hapus">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan='5' style='text-align:center; padding: 30px; color:#888;'>Belum ada data pasien.</td></tr>
+                                <tr>
+                                    <td colspan="5" style="text-align:center; padding: 30px; color:#888;">Belum ada data pasien.</td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
