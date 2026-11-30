@@ -14,7 +14,7 @@ use App\Http\Controllers\FarmasiController;
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::get('/dashboard', function () {
@@ -64,7 +64,6 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['cek.poliklinik'])->group(function () {
-    // URL diubah dari '/' ke '/ruangan-alat' agar tidak bentrok dengan halaman utama
     Route::get('/ruangan-alat', function () {
         return view('index');
     })->name('ruangan-alat.index');
