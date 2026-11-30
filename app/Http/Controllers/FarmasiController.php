@@ -1,70 +1,91 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+namespace App\Http\Controllers;
 
-return new class extends Migration
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class FarmasiController extends Controller
 {
-    public function up(): void
+    public function indexObat()
     {
-        if (!Schema::hasTable('tb_pasien')) {
-            Schema::create('tb_pasien', function (Blueprint $table) {
-                $table->id('id_pasien');
-                $table->string('no_rm', 50);
-                $table->string('nama', 100);
-                $table->string('domisili', 150);
-                $table->string('kontak', 30);
-                $table->timestamps();
-            });
-        }
-
-        if (!Schema::hasTable('obat')) {
-            Schema::create('obat', function (Blueprint $table) {
-                $table->id();
-                $table->string('kode_obat', 50)->nullable();
-                $table->string('nama_obat', 100);
-                $table->string('kategori', 100)->nullable();
-                $table->string('sediaan', 50)->nullable();
-                $table->string('pabrikan', 100)->nullable();
-            });
-        }
-
-        if (!Schema::hasTable('kategori')) {
-            Schema::create('kategori', function (Blueprint $table) {
-                $table->id();
-                $table->string('nama_kategori', 100);
-                $table->text('keterangan')->nullable();
-            });
-        }
-
-        if (!Schema::hasTable('ruangan')) {
-            Schema::create('ruangan', function (Blueprint $table) {
-                $table->id();
-                $table->string('Nomor', 50)->nullable();
-                $table->string('Nama_Ruangan', 100)->nullable();
-                $table->string('Jenis_Poli', 100)->nullable();
-                $table->string('Lokasi_Gedung', 100)->nullable();
-            });
-        }
-
-        if (!Schema::hasTable('alat_medis')) {
-            Schema::create('alat_medis', function (Blueprint $table) {
-                $table->id();
-                $table->string('nomor', 50)->nullable();
-                $table->string('nama_alat', 100)->nullable();
-                $table->integer('jumlah')->nullable();
-                $table->string('kondisi', 50)->nullable();
-            });
-        }
+        $data = DB::table('obat')->get();
+        return view('data-obat', compact('data'));
     }
 
-    public function down(): void
+    public function storeObat(Request $request)
     {
-        Schema::dropIfExists('tb_pasien');
-        Schema::dropIfExists('obat');
-        Schema::dropIfExists('kategori');
-        Schema::dropIfExists('ruangan');
-        Schema::dropIfExists('alat_medis');
+        DB::table('obat')->insert([
+            'kode_obat'  => $request->kode_obat,
+            'nama_obat'  => $request->nama_obat,
+            'kategori'   => $request->kategori,
+            'sediaan'    => $request->sediaan,
+            'pabrikan'   => $request->pabrikan,
+        ]);
+
+        return redirect('/data-obat');
     }
-};
+
+    public function editObat($id)
+    {
+        $obat = DB::table('obat')->where('id', $id)->first();
+        return view('edit-obat', compact('obat'));
+    }
+
+    public function updateObat(Request $request, $id)
+    {
+        DB::table('obat')->where('id', $id)->update([
+            'kode_obat'  => $request->kode_obat,
+            'nama_obat'  => $request->nama_obat,
+            'kategori'   => $request->kategori,
+            'sediaan'    => $request->sediaan,
+            'pabrikan'   => $request->pabrikan,
+        ]);
+
+        return redirect('/data-obat');
+    }
+
+    public function destroyObat($id)
+    {
+        DB::table('obat')->where('id', $id)->delete();
+        return redirect('/data-obat');
+    }
+
+    public function indexKategori()
+    {
+        $kategori = DB::table('kategori')->get();
+        return view('kategori-obat', compact('kategori'));
+    }
+
+    public function storeKategori(Request $request)
+    {
+        DB::table('kategori')->insert([
+            'nama_kategori' => $request->nama_kategori,
+            'keterangan'    => $request->keterangan,
+        ]);
+
+        return redirect('/kategori-obat');
+    }
+
+    public function editKategori($id)
+    {
+        $kategori = DB::table('kategori')->where('id', $id)->first();
+        return view('edit-kategori', compact('kategori'));
+    }
+
+    public function updateKategori(Request $request, $id)
+    {
+        DB::table('kategori')->where('id', $id)->update([
+            'nama_kategori' => $request->nama_kategori,
+            'keterangan'    => $request->keterangan,
+        ]);
+
+        return redirect('/kategori-obat');
+    }
+
+    public function destroyKategori($id)
+        {
+        DB::table('kategori')->where('id', $id)->delete();
+        return redirect('/kategori-obat');
+    }
+}

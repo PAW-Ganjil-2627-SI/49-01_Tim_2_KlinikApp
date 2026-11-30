@@ -1,11 +1,20 @@
-<x-app-layout>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Data Pasien</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('css/pasien.css') }}">
+</head>
+<body class="font-sans antialiased">
+    @include('layouts.navigation')
 
     <div class="pasien-wrapper">
         <div class="container">
-            
             <div class="page-header">
                 <div>
                     <h1>Data Pasien</h1>
@@ -68,7 +77,6 @@
                     </table>
                 </div>
             </div>
-
         </div>
     </div>
 
@@ -78,32 +86,26 @@
                 <h2>{!! $editData ? "<i class='fa-solid fa-pen-to-square'></i> Edit Data Pasien" : "<i class='fa-solid fa-user-plus'></i> Tambah Pasien Baru" !!}</h2>
                 <a href="{{ route('pasien.index') }}" class="close-btn"><i class="fa-solid fa-xmark"></i></a>
             </div>
-            
             <div class="modal-body">
                 <form action="{{ route('pasien.store') }}" method="POST">
                     @csrf
                     <input type="hidden" name="id_pasien" value="{{ $editData ? $editData->id_pasien : '' }}">
-
                     <div class="form-group">
                         <label>No. Rekam Medis</label>
                         <input type="text" name="no_rm" value="{{ $editData ? $editData->no_rm : '' }}" placeholder="Cth: RM-001" required>
                     </div>
-
                     <div class="form-group">
                         <label>Nama Pasien</label>
                         <input type="text" name="nama" value="{{ $editData ? $editData->nama : '' }}" placeholder="Nama lengkap pasien" required>
                     </div>
-
                     <div class="form-group">
                         <label>Domisili</label>
                         <input type="text" name="domisili" value="{{ $editData ? $editData->domisili : '' }}" placeholder="Kota / Alamat" required>
                     </div>
-
                     <div class="form-group">
                         <label>Kontak Darurat</label>
                         <input type="text" name="kontak" value="{{ $editData ? $editData->kontak : '' }}" placeholder="Nomor Telepon/HP" required>
                     </div>
-
                     <div class="form-actions">
                         <a href="{{ route('pasien.index') }}" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Simpan Data</button>
@@ -112,4 +114,5 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</body>
+</html>
