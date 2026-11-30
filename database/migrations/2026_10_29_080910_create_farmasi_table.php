@@ -13,16 +13,16 @@ return new class extends Migration
             $table->string('Kode_obat', 10);
             $table->string('Nama_obat');
             $table->string('Kategori', 50);
-            $table->string('pabrikan',100);
+            $table->string('pabrikan', 100);
             $table->enum('sediaan', [
                 'Table',
                 'Sirup'
-            ])->default('Available');
+            ])->default('Table');
         });
     }
 
     public function down(): void
     {
-        Schema::dropIfExists('data Obat');
+        Schema::dropIfExists('data obat');
     }
 };
