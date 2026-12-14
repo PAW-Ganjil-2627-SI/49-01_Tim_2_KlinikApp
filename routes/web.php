@@ -90,3 +90,6 @@ Route::middleware(['cek.poliklinik'])->group(function () {
 });
 
 require __DIR__.'/auth.php';
+Route::get('/api/pasien', function () {
+    return \App\Models\Pasien::all();
+});
