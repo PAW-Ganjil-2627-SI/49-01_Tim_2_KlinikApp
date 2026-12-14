@@ -93,3 +93,6 @@ require __DIR__.'/auth.php';
 Route::get('/api/pasien', function () {
     return \App\Models\Pasien::all();
 });
+Route::get('/api/poliklinik', function () {
+    return \App\Models\Poliklinik::all();
+});
