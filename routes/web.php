@@ -83,3 +83,8 @@ Route::middleware(['cek.poliklinik'])->group(function () {
         return redirect('/read')->with('success', 'Data alat medis berhasil dihapus!');
     });
 });
+
+// (EndpointAPIuntukpraktikumdeployment)
+Route::get('/api/ruangan', function () {
+    return \Illuminate\Support\Facades\DB::table('ruangan')->get();
+});
